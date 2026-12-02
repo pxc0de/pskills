@@ -1,0 +1,134 @@
+# Third-party skills copied into this repo.
+#
+# `scripts/sync_vendor.py` reads this file, fetches each upstream at the pinned
+# commit, and copies the listed paths into `plugins/<plugin>/vendor/<id>/`. It
+# also copies the upstream licence and writes a NOTICE.md beside the files.
+# Never edit vendored files by hand: add a patch below and re-run the script,
+# so every change to upstream text is recorded and reapplied on update.
+
+[[upstream]]
+id = "mattpocock"
+repo = "mattpocock/skills"
+commit = "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+author = "Matt Pocock"
+license = "MIT"
+license_file = "LICENSE"
+
+[[upstream]]
+id = "pstack"
+repo = "cursor/plugins"
+commit = "7ad8405e0646cc8c3ead42ad60d93b4673567e56"
+author = "Lauren Tan (poteto)"
+license = "MIT"
+license_file = "harness/pstack/claude-code/LICENSE"
+# The Claude Code build of pstack, generated upstream from pstack/.
+root = "harness/pstack/claude-code"
+
+[[upstream]]
+id = "addyosmani"
+repo = "addyosmani/agent-skills"
+commit = "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"
+author = "Addy Osmani"
+license = "MIT"
+license_file = "LICENSE"
+
+[[upstream]]
+id = "superpowers"
+repo = "obra/superpowers"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+author = "Jesse Vincent"
+license = "MIT"
+license_file = "LICENSE"
+
+[[upstream]]
+id = "humanizer"
+repo = "blader/humanizer"
+commit = "a32f24407364c74c812b43c15926d638bee1e072"
+author = "Siqi Chen"
+license = "MIT"
+license_file = "LICENSE"
+
+[[upstream]]
+id = "ghostty"
+repo = "ghostty-org/ghostty"
+commit = "69722b9e8db99056eb19cbd707b8b0ca73ce834d"
+author = "Mitchell Hashimoto and the Ghostty contributors"
+license = "MIT"
+license_file = "LICENSE"
+note = "The `commit` skill in `plugins/core/skills/commit/` is adapted from the file kept here. It takes Ghostty's message format and rules unchanged, and adds rules on authorship and staging."
+
+# Each copy: `src` is relative to the upstream root, `dest` to
+# plugins/<plugin>/vendor/<upstream>/.
+
+# core: installed at user scope, active in every repo.
+[[copy]]
+plugin = "core"
+upstream = "humanizer"
+src = "SKILL.md"
+dest = "skills/humanizer/SKILL.md"
+
+[[copy]]
+plugin = "core"
+upstream = "pstack"
+src = ["skills/unslop", "skills/teach", "skills/how", "skills/why", "docs/harness/claude-code.md",
+       "skills/principle-laziness-protocol", "skills/principle-foundational-thinking",
+       "skills/principle-boundary-discipline", "skills/principle-type-system-discipline",
+       "skills/principle-make-operations-idempotent", "skills/principle-fix-root-causes",
+       "skills/principle-prove-it-works", "skills/principle-test-behavior-not-implementation"]
+
+[[copy]]
+plugin = "core"
+upstream = "superpowers"
+src = ["skills/verification-before-completion"]
+
+[[copy]]
+plugin = "core"
+upstream = "mattpocock"
+src = "skills/productivity/writing-for-agents"
+dest = "skills/writing-for-agents"
+
+# The commit skill in core is adapted from Ghostty's, so only the licence and
+# the original file are kept here, for attribution and to diff on update.
+[[copy]]
+plugin = "core"
+upstream = "ghostty"
+src = ".agents/skills/writing-commit-messages/SKILL.md"
+dest = "original/writing-commit-messages.md"
+
+# flow: installed at project scope, the feature workflow.
+[[copy]]
+plugin = "flow"
+upstream = "mattpocock"
+src = ["skills/engineering/setup-matt-pocock-skills", "skills/engineering/grill-with-docs",
+       "skills/productivity/grilling", "skills/engineering/domain-modeling",
+       "skills/engineering/to-spec", "skills/engineering/to-tickets", "skills/engineering/wayfinder",
+       "skills/engineering/codebase-design", "skills/engineering/implement", "skills/engineering/tdd",
+       "skills/engineering/code-review", "skills/engineering/pr", "skills/engineering/retro"]
+flatten = true
+
+[[copy]]
+plugin = "flow"
+upstream = "addyosmani"
+src = ["skills/incremental-implementation", "skills/api-and-interface-design",
+       "skills/deprecation-and-migration", "skills/doubt-driven-development"]
+
+[[copy]]
+plugin = "flow"
+upstream = "pstack"
+src = ["skills/architect", "skills/benchmark-checklist", "docs/harness/claude-code.md"]
+
+# ops: installed at project scope when a repo nears production.
+[[copy]]
+plugin = "ops"
+upstream = "addyosmani"
+src = ["skills/constraint-driven-development", "skills/ci-cd-and-automation",
+       "skills/observability-and-instrumentation", "skills/shipping-and-launch"]
+
+# Patches applied after copying. `path` is relative to plugins/<plugin>/vendor/<upstream>/.
+[[patch]]
+plugin = "core"
+upstream = "humanizer"
+path = "skills/humanizer/SKILL.md"
+old = "license: MIT\n"
+new = "license: MIT\ndisable-model-invocation: true\n"
+why = "The core `writing` skill is the one entry point for prose and reads this file itself. Without the flag, humanizer and writing would both trigger on the same request."
