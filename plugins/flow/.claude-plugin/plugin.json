@@ -1,0 +1,47 @@
+{
+  "name": "flow",
+  "version": "0.1.0",
+  "description": "A feature workflow in stages you run one at a time: align, spec, design, tickets, build, verify and review, with a stop for your approval after each planning stage.",
+  "author": {
+    "name": "pxc0de",
+    "url": "https://github.com/pxc0de"
+  },
+  "repository": "https://github.com/pxc0de/pskills",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "spec",
+    "tickets",
+    "tdd",
+    "code-review"
+  ],
+  "dependencies": [
+    "core",
+    "property-based-testing",
+    "sharp-edges",
+    "differential-review",
+    "spec-to-code-compliance"
+  ],
+  "skills": [
+    "./skills/align",
+    "./skills/spec",
+    "./skills/design",
+    "./skills/tickets",
+    "./skills/build",
+    "./skills/verify",
+    "./skills/review",
+    "./vendor/mattpocock/skills/setup-matt-pocock-skills",
+    "./vendor/mattpocock/skills/grilling",
+    "./vendor/mattpocock/skills/domain-modeling",
+    "./vendor/mattpocock/skills/codebase-design",
+    "./vendor/mattpocock/skills/tdd",
+    "./vendor/mattpocock/skills/code-review",
+    "./vendor/mattpocock/skills/pr",
+    "./vendor/mattpocock/skills/wayfinder",
+    "./vendor/mattpocock/skills/retro",
+    "./vendor/addyosmani/skills/incremental-implementation",
+    "./vendor/addyosmani/skills/api-and-interface-design",
+    "./vendor/addyosmani/skills/deprecation-and-migration",
+    "./vendor/addyosmani/skills/doubt-driven-development"
+  ]
+}

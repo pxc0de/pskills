@@ -1,0 +1,109 @@
+{
+  "name": "pskills",
+  "owner": {
+    "name": "pxc0de",
+    "url": "https://github.com/pxc0de"
+  },
+  "description": "Agent skills for careful engineering: a staged feature workflow, plain writing, and review and verification that rest on evidence. Our own skills plus vendored and linked skills from their original authors.",
+  "plugins": [
+    {
+      "name": "core",
+      "source": "./plugins/core",
+      "description": "Install at user scope. Writing, commits, the engineering bar, verification, and explaining code."
+    },
+    {
+      "name": "flow",
+      "source": "./plugins/flow",
+      "description": "Install at project scope. The staged feature workflow, from align to review."
+    },
+    {
+      "name": "ops",
+      "source": "./plugins/ops",
+      "description": "Install at project scope when a repo nears production. Quality bar in CI, pipelines, observability, launch."
+    },
+    {
+      "name": "property-based-testing",
+      "description": "Trail of Bits. Property-based tests that cover a whole input domain. Used by flow's build stage.",
+      "author": {
+        "name": "Trail of Bits"
+      },
+      "license": "CC-BY-SA-4.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/property-based-testing",
+        "sha": "149d7b21f4067765b82e67029730b42d228ef4b4"
+      }
+    },
+    {
+      "name": "sharp-edges",
+      "description": "Trail of Bits. Finds error-prone APIs, dangerous defaults and footgun designs. Used by flow's design stage.",
+      "author": {
+        "name": "Trail of Bits"
+      },
+      "license": "CC-BY-SA-4.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/sharp-edges",
+        "sha": "149d7b21f4067765b82e67029730b42d228ef4b4"
+      }
+    },
+    {
+      "name": "differential-review",
+      "description": "Trail of Bits. Security review of a diff. Used by flow's review stage.",
+      "author": {
+        "name": "Trail of Bits"
+      },
+      "license": "CC-BY-SA-4.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/differential-review",
+        "sha": "149d7b21f4067765b82e67029730b42d228ef4b4"
+      }
+    },
+    {
+      "name": "spec-to-code-compliance",
+      "description": "Trail of Bits. Checks code against the document that specifies it. Used by flow's verify stage.",
+      "author": {
+        "name": "Trail of Bits"
+      },
+      "license": "CC-BY-SA-4.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/spec-to-code-compliance",
+        "sha": "149d7b21f4067765b82e67029730b42d228ef4b4"
+      }
+    },
+    {
+      "name": "insecure-defaults",
+      "description": "Trail of Bits. Whole-repo audit for insecure default configuration. Run before a release.",
+      "author": {
+        "name": "Trail of Bits"
+      },
+      "license": "CC-BY-SA-4.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/insecure-defaults",
+        "sha": "149d7b21f4067765b82e67029730b42d228ef4b4"
+      }
+    },
+    {
+      "name": "modern-python",
+      "description": "Trail of Bits. Modern Python tooling with uv, ruff and ty. Install at user scope if you write Python.",
+      "author": {
+        "name": "Trail of Bits"
+      },
+      "license": "CC-BY-SA-4.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/modern-python",
+        "sha": "149d7b21f4067765b82e67029730b42d228ef4b4"
+      }
+    }
+  ]
+}

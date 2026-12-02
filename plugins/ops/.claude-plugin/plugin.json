@@ -1,0 +1,23 @@
+{
+  "name": "ops",
+  "version": "0.1.0",
+  "description": "Skills for taking a repo to production: a written quality bar enforced in CI, CI and CD pipelines, observability, and launch readiness.",
+  "author": {
+    "name": "pxc0de",
+    "url": "https://github.com/pxc0de"
+  },
+  "repository": "https://github.com/pxc0de/pskills",
+  "license": "MIT",
+  "keywords": [
+    "ci",
+    "observability",
+    "launch",
+    "quality-bar"
+  ],
+  "skills": [
+    "./vendor/addyosmani/skills/constraint-driven-development",
+    "./vendor/addyosmani/skills/ci-cd-and-automation",
+    "./vendor/addyosmani/skills/observability-and-instrumentation",
+    "./vendor/addyosmani/skills/shipping-and-launch"
+  ]
+}

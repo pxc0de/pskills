@@ -1,0 +1,8 @@
+{
+  "extraKnownMarketplaces": {
+    "pskills": { "source": { "source": "github", "repo": "pxc0de/pskills" } }
+  },
+  "enabledPlugins": {
+    "flow@pskills": true
+  }
+}
