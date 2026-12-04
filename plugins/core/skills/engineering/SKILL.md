@@ -26,4 +26,4 @@ Each principle below is a short skill vendored from [pstack](https://github.com/
 - No silent fallbacks, bare `except`, or default values that hide an error. An error says what failed, where, and in what context.
 - Write a comment only for why: a constraint, an invariant, the source of a number. Follow the `writing` skill for its wording.
 - Separate what you verified by running it, what you took from a cited source, and what you assume. Say which, and say plainly when something is untested.
-- For Python projects, follow the `modern-python` skill for tooling.
+- For Python projects, follow the `modern-python` skill for tooling. It is a separate plugin, so it may not be installed. If it is not, say so once and give the install command, `claude plugin install modern-python --marketplace pxc0de/pskills --scope user`, then follow the tools' own documentation. Where the repository's standards choose differently from that skill, such as pyright instead of ty, the repository wins.

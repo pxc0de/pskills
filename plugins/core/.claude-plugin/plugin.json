@@ -1,6 +1,6 @@
 {
   "name": "core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Skills for every repo: plain writing for all text outside chat, commits authored by you alone, the engineering bar, verification before claiming done, and skills that explain code.",
   "author": {
     "name": "pxc0de",
