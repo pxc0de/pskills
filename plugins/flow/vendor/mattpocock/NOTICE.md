@@ -23,6 +23,9 @@ them goes to their authors. This repository's own MIT licence does not cover the
 
 ## Changes from upstream
 
-None. The files are byte-for-byte copies.
+- `skills/to-spec/SKILL.md`: flow works out the tracker and labels from the repo at run time, so a repo needs no docs/agents/ config and the per-repo setup skill becomes optional.
+- `skills/to-tickets/SKILL.md`: flow works out the tracker and labels from the repo at run time, so a repo needs no docs/agents/ config and the per-repo setup skill becomes optional.
+- `skills/code-review/SKILL.md`: flow works out the tracker from the repo at run time, so a repo needs no docs/agents/ config and the per-repo setup skill becomes optional.
+- `skills/wayfinder/SKILL.md`: flow works out the tracker from the repo at run time, so a repo needs no docs/agents/ config. The upstream fallback to local markdown would put a GitHub repo's map in .scratch/, so repo-context.md asks the user instead.
 
 Run `scripts/sync_vendor.py` to refresh these files. Do not edit them by hand.

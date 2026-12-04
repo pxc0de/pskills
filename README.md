@@ -45,6 +45,8 @@ To try a skill you are changing without installing anything, run `claude --plugi
 
 Each stage is a skill you run yourself. Each planning stage ends by asking for your approval, so nothing moves on without you.
 
+The stages find the repo's issue tracker, glossary and ADRs from the repo itself: its git remote, `GLOSSARY.md` and `docs/adr/`. A repo needs no agent config files. If one has an `## Agent skills` section or a `docs/agents/` folder, the stages follow that instead.
+
 | Stage | Run | What happens | You |
 | --- | --- | --- | --- |
 | 1 | `/flow:align` | An interview until every open question is answered. Terms go into `GLOSSARY.md` and hard decisions into ADRs. | answer, then confirm nothing is open |

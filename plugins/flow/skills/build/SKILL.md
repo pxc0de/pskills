@@ -9,7 +9,7 @@ argument-hint: "<ticket number or URL>"
 
 Goal: one ticket, built test-first in slices, on its own branch, with every slice committed and green.
 
-Input: a ticket reference. Fetch the ticket, its parent spec and the spec's design comment, and state the ticket's title. Paths below are relative to this skill's folder.
+Input: a ticket reference. Fetch the ticket, its parent spec and the spec's design comment, and state the ticket's title. Paths below are relative to this skill's folder. Find the issue tracker and domain docs with `../../shared/repo-context.md`.
 
 ## Before you start
 

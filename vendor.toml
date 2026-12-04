@@ -132,3 +132,37 @@ path = "skills/humanizer/SKILL.md"
 old = "license: MIT\n"
 new = "license: MIT\ndisable-model-invocation: true\n"
 why = "The core `writing` skill is the one entry point for prose and reads this file itself. Without the flag, humanizer and writing would both trigger on the same request."
+
+# The flow plugin finds the issue tracker from the repo itself
+# (plugins/flow/shared/repo-context.md), so repos need no docs/agents/ config.
+[[patch]]
+plugin = "flow"
+upstream = "mattpocock"
+path = "skills/to-spec/SKILL.md"
+old = '''The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.'''
+new = '''Find the issue tracker and triage labels as `../../../../shared/repo-context.md` describes.'''
+why = "flow works out the tracker and labels from the repo at run time, so a repo needs no docs/agents/ config and the per-repo setup skill becomes optional."
+
+[[patch]]
+plugin = "flow"
+upstream = "mattpocock"
+path = "skills/to-tickets/SKILL.md"
+old = '''The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.'''
+new = '''Find the issue tracker and triage labels as `../../../../shared/repo-context.md` describes.'''
+why = "flow works out the tracker and labels from the repo at run time, so a repo needs no docs/agents/ config and the per-repo setup skill becomes optional."
+
+[[patch]]
+plugin = "flow"
+upstream = "mattpocock"
+path = "skills/code-review/SKILL.md"
+old = '''The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.'''
+new = '''Find the issue tracker as `../../../../shared/repo-context.md` describes.'''
+why = "flow works out the tracker from the repo at run time, so a repo needs no docs/agents/ config and the per-repo setup skill becomes optional."
+
+[[patch]]
+plugin = "flow"
+upstream = "mattpocock"
+path = "skills/wayfinder/SKILL.md"
+old = '''The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker.'''
+new = '''Find the issue tracker as `../../../../shared/repo-context.md` describes, then consult its tracker doc's "Wayfinding operations" section for how _this_ repo expresses them.'''
+why = "flow works out the tracker from the repo at run time, so a repo needs no docs/agents/ config. The upstream fallback to local markdown would put a GitHub repo's map in .scratch/, so repo-context.md asks the user instead."

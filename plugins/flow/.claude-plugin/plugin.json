@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A feature workflow in stages you run one at a time: align, spec, design, tickets, build, verify and review, with a stop for your approval after each planning stage.",
   "author": {
     "name": "pxc0de",

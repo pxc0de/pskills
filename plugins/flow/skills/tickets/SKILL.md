@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Goal: a set of tickets that each deliver one working, testable slice, small enough that a person can review and fully understand it in one sitting.
 
-Input: the spec issue and its approved design comment. Paths below are relative to this skill's folder.
+Input: the spec issue and its approved design comment. Paths below are relative to this skill's folder. Find the issue tracker and domain docs with `../../shared/repo-context.md`.
 
 1. If the spec has no approved design comment, say so and suggest `/flow:design`. Continue only if the user says to.
 2. Read `../../vendor/mattpocock/skills/to-tickets/SKILL.md` and follow it, with these additions:

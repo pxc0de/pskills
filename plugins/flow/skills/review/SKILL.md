@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Goal: a branch that has passed independent reviews for standards, spec, correctness and security, and a pull request the user can merge with confidence.
 
-Input: the current branch, its ticket and its spec. Paths below are relative to this skill's folder.
+Input: the current branch, its ticket and its spec. Paths below are relative to this skill's folder. Find the issue tracker and domain docs with `../../shared/repo-context.md`.
 
 ## 1. Run the reviewers in parallel
 

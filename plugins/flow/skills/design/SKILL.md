@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Goal: an approved shape for the spec's code, chosen from at least two alternatives and checked by several lenses, while changing it is still cheap.
 
-Input: the spec issue. Fetch it with its comments. Paths below are relative to this skill's folder.
+Input: the spec issue. Fetch it with its comments. Paths below are relative to this skill's folder. Find the issue tracker and domain docs with `../../shared/repo-context.md`.
 
 ## Run the lenses one at a time, in this order
 

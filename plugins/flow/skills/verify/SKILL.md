@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Goal: evidence, not claims, that the branch works. Each item in the report is backed by a command and its output.
 
-Input: the current branch and its ticket. Paths below are relative to this skill's folder.
+Input: the current branch and its ticket. Paths below are relative to this skill's folder. Find the issue tracker and domain docs with `../../shared/repo-context.md`.
 
 Run these checks one after another, and stop to fix anything that fails before you go on:
 
